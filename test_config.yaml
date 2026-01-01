@@ -1,0 +1,110 @@
+# 🧪 Конфигурация тестирования системы мониторинга
+# Версия: 1.0.0
+
+application:
+  base_url: "http://localhost:8080"
+  port: 8080
+  health_endpoint: "/actuator/health"
+  
+authentication:
+  admin:
+    username: "admin"
+    password: "admin123"
+    roles: ["ADMIN", "USER"]
+  user:
+    username: "user"
+    password: "user123"
+    roles: ["USER"]
+  monitor:
+    username: "monitor"
+    password: "monitor123"
+    roles: ["USER"]
+
+endpoints:
+  web:
+    home: "/"
+    dashboard: "/dashboard"
+    h2_console: "/h2-console"
+  
+  api:
+    public: "/api/test/public"
+    user_only: "/api/test/user"
+    admin_only: "/api/test/admin"
+    services: "/api/services"
+    stats: "/api/stats"
+  
+  actuator:
+    health: "/actuator/health"
+    info: "/actuator/info"
+
+test_services:
+  - name: "Google"
+    url: "https://www.google.com"
+    endpoint: "/"
+    expected_status: "UP"
+  
+  - name: "GitHub API"
+    url: "https://api.github.com"
+    endpoint: "/rate_limit"
+    expected_status: "UP"
+  
+  - name: "HTTPBin Test"
+    url: "https://httpbin.org"
+    endpoint: "/status/200"
+    expected_status: "UP"
+
+performance:
+  request_timeout: 5000  # мс
+  response_time_threshold: 1000  # мс
+  concurrent_users: 10
+  duration: 60  # секунд
+
+database:
+  h2:
+    url: "jdbc:h2:mem:monitoringdb"
+    username: "sa"
+    password: ""
+    console_path: "/h2-console"
+  
+  postgresql:
+    url: "jdbc:postgresql://localhost:5432/monitoring_db"
+    username: "postgres"
+    password: "1234"
+
+logging:
+  level: "INFO"
+  file: "logs/test_results.log"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+test_cases:
+  smoke:
+    - "application_startup"
+    - "database_connection"
+    - "basic_auth"
+    - "web_interface"
+  
+  functional:
+    - "service_creation"
+    - "service_monitoring"
+    - "statistics_calculation"
+    - "role_based_access"
+  
+  integration:
+    - "api_workflow"
+    - "data_persistence"
+    - "scheduled_tasks"
+    - "error_handling"
+  
+  performance:
+    - "response_time"
+    - "concurrent_users"
+    - "memory_usage"
+    - "database_performance"
+
+# Параметры тестирования
+parameters:
+  retry_count: 3
+  retry_delay: 2  # секунды
+  cleanup_before_test: true
+  generate_report: true
+  report_format: "html"  # html, json, xml

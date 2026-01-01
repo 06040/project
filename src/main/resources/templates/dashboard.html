@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Дашборд</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <h1><i class="bi bi-speedometer2"></i> Дашборд</h1>
+    
+    <div class="row mt-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <h5 class="card-title">Всего сервисов</h5>
+                    <p class="card-text display-4" th:text="${totalServices}">0</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <h5 class="card-title">Работают</h5>
+                    <p class="card-text display-4" th:text="${upServices}">0</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-danger">
+                <div class="card-body">
+                    <h5 class="card-title">Не работают</h5>
+                    <p class="card-text display-4" th:text="${downServices}">0</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning">
+                <div class="card-body">
+                    <h5 class="card-title">Неизвестно</h5>
+                    <p class="card-text display-4" th:text="${unknownServices}">0</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card mt-4">
+        <div class="card-header">
+            <h5 class="mb-0"><i class="bi bi-server"></i> Сервисы</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Название</th>
+                            <th>URL</th>
+                            <th>Статус</th>
+                            <th>Последняя проверка</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="service : ${services}">
+                            <td th:text="${service.name}">Сервис</td>
+                            <td><code th:text="${service.serviceUrl}">URL</code></td>
+                            <td>
+                                <span class="badge" 
+                                      th:classappend="${service.currentStatus == 'UP'} ? 'bg-success' : 
+                                                      ${service.currentStatus == 'DOWN'} ? 'bg-danger' : 'bg-warning'"
+                                      th:text="${service.currentStatus}">
+                                    UP
+                                </span>
+                            </td>
+                            <td th:text="${#temporals.format(service.lastChecked, 'dd.MM.yyyy HH:mm')}">
+                                01.01.2024 12:00
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

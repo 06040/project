@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Service Monitoring</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .card { border: 1px solid #ddd; padding: 20px; margin: 20px 0; border-radius: 5px; }
+        .links a { display: block; margin: 10px 0; color: #0066cc; }
+        .status { padding: 5px 10px; border-radius: 3px; }
+        .up { background-color: #d4edda; color: #155724; }
+        .down { background-color: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Service Monitoring Dashboard</h1>
+        
+        <div class="card">
+            <h2 th:text="${message}">Service Monitoring</h2>
+            <p>Система мониторинга сервисов в реальном времени</p>
+        </div>
+        
+        <div class="card">
+            <h3>Быстрые ссылки:</h3>
+            <div class="links">
+                <a th:href="${healthUrl}">Health Check</a>
+                <a th:href="${servicesUrl}">API: Все сервисы (требует аутентификации)</a>
+                <a href="http://admin:admin123@localhost:8080/api/services">API: Все сервисы (с авторизацией)</a>
+                <a href="/actuator">Spring Boot Actuator</a>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Доступ к API:</h3>
+            <p><strong>Логин:</strong> admin</p>
+            <p><strong>Пароль:</strong> admin123</p>
+            <p><strong>Пример curl команды:</strong></p>
+            <code>curl -u admin:admin123 http://localhost:8080/api/services</code>
+        </div>
+    </div>
+</body>
+</html>

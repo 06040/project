@@ -1,0 +1,51 @@
+# Gradle
+.gradle/
+build/
+out/
+bin/
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Eclipse
+.settings/
+.project
+.classpath
+
+# VS Code
+.vscode/
+
+# Mac
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Runtime
+*.jar
+*.war
+*.nar
+*.zip
+*.tar.gz
+*.rar
+
+# Application
+monitoring-app.log
+nohup.out
+
+# H2 database
+*.db
+*.mv.db
+*.trace.db
+
+# Test reports
+test-output/
+reports/
+
+# System
+temp/
+tmp/

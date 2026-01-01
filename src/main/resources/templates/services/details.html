@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title th:text="${service.name}">Детали сервиса</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <h1><i class="bi bi-graph-up"></i> <span th:text="${service.name}">Сервис</span></h1>
+    
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Информация о сервисе</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table">
+                        <tr>
+                            <th>Название:</th>
+                            <td th:text="${service.name}">-</td>
+                        </tr>
+                        <tr>
+                            <th>URL:</th>
+                            <td><code th:text="${service.serviceUrl}">-</code></td>
+                        </tr>
+                        <tr>
+                            <th>Статус:</th>
+                            <td>
+                                <span class="badge" 
+                                      th:classappend="${service.currentStatus == 'UP'} ? 'bg-success' : 
+                                                      ${service.currentStatus == 'DOWN'} ? 'bg-danger' : 'bg-warning'"
+                                      th:text="${service.currentStatus}">
+                                    UP
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Последняя проверка:</th>
+                            <td th:text="${#temporals.format(service.lastChecked, 'dd.MM.yyyy HH:mm:ss')}">-</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Статистика</h5>
+                </div>
+                <div class="card-body text-center">
+                    <div class="display-4 mb-3" 
+                         th:text="${stats.availabilityPercentage != null ? stats.availabilityPercentage + '%' : 'Нет данных'}"
+                         th:class="${stats.availabilityPercentage >= 99} ? 'text-success' : 
+                                   ${stats.availabilityPercentage >= 95} ? 'text-warning' : 'text-danger'">
+                        99.5%
+                    </div>
+                    <p class="text-muted">Доступность за 24 часа</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card mt-4">
+        <div class="card-header">
+            <h5 class="mb-0">История проверок</h5>
+        </div>
+        <div class="card-body">
+            <p>Здесь будет история проверок сервиса.</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
